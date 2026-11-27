@@ -1,24 +1,57 @@
-# Cellar V — Business Health Dashboard
+# Cellar V: Business Health Dashboard
 
-Analytics App submission for the Quantic MSBA **Communicating with Data** project.
+An interactive Streamlit dashboard for Cellar V ([cellar-v.com.sg](https://cellar-v.com.sg)), a Singapore wine bar and retail shop, combining in-person POS sales with Shopify online store data.
 
-**Stakeholders:** Cellar V's owner and its investors (cellar-v.com.sg, a Singapore wine bar & retail shop).
-**Decision:** where to focus limited time/capital next across the whole business — tightening
-in-person discount/margin discipline, growing membership, or fixing the dormant online channel.
-**Data:**
-- In-person POS sales reports, full year 2025 plus 2026 year-to-date through 2026-08-17
-  (`data/raw/sales_report_2025.csv`, `sales_report_2026.csv`), combined into clean `data/pos_*.csv` /
-  `pos_summary.json` / `pos_by_year.json` files by `data/build_data.py`.
-- Cellar V Shopify Admin API (online products, orders, customers, monthly sales), pulled 2026-08-11.
+**▶ Live demo:** https://andre-teo-cellar-v.vercel.app
 
-Order/customer records from the online store are anonymized — no real names or emails — since this
-may be shared publicly for grading. **Note:** the POS data does include real revenue, profit, and
-discount figures for the business — worth reviewing before making the deployed link/repo public if
-you'd rather not disclose those.
+Built for the Quantic MSBA **Communicating with Data** project.
+
+| | |
+|---|---|
+| **Audience** | Cellar V's owner and its investors |
+| **Decision** | Where to focus limited time and capital next: in-person discount and margin discipline, membership growth, or the dormant online channel |
+| **Data** | POS sales reports (full year 2025 + 2026 to 17 Aug) and the Shopify Admin API (products, orders, customers, monthly sales, pulled 11 Aug 2026) |
+| **Tools** | Python, pandas, Streamlit |
+
+## The headline finding
+
+The physical wine bar is a real, healthy business: **SGD 293,467 in sales across 2,363 transactions** from January 2025 through August 2026 (about SGD 494/day), with a **65% gross margin** on net sales. The online Shopify store's entire **3-year revenue history (SGD 176)** is less than half of one average day's in-person sales.
+
+The bigger levers are:
+
+- **In-person discount discipline.** SGD 66,613 was given away, 19.8% of gross sales. The rate is consistent in both 2025 and 2026, and concentrated in Liquor and Champagne/Sparkling.
+- **Membership conversion.** Members average 2.5× more per sale, but only 41 people signed up across the full period.
+
+Fixing the online store's stock-outs is still worth doing, just not first.
+
+A **reporting-period filter** at the top of the app re-cuts every in-person figure and chart between the combined period, 2025 alone and 2026 to date, so the "this holds in both years" claim can be checked live.
+
+## Dashboard tabs
+
+1. The Full Picture
+2. Where the Money Comes From
+3. Margin & Membership
+4. Online Channel
+5. Recommendation
+6. Assumptions & Limitations
+
+## Repo layout
+
+| Path | What it is |
+|---|---|
+| `app.py` | The Streamlit dashboard |
+| `data/build_data.py` | Parses and combines both years' POS sales reports into the clean `pos_*` files |
+| `data/pos_summary.json`, `data/pos_by_year.json` | Top-line POS KPIs, combined and by year |
+| `data/pos_*.csv` | POS breakdowns: categories, products, discounts, catalogue composition |
+| `data/products.csv`, `orders.csv`, `monthly_sales.csv`, `customers_summary.csv` | Shopify online store data (customer records anonymised) |
+| `presentation/` | Presentation script, recording checklist and slide builder |
+
+Raw POS exports (`data/raw/`) are kept out of the repo.
 
 ## Run it locally
 
 ```bash
+git clone https://github.com/andrizomai/cellar-v-dashboard.git
 cd cellar-v-dashboard
 python3 -m venv .venv
 source .venv/bin/activate
@@ -26,44 +59,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Opens at `http://localhost:8501`.
+Opens at `http://localhost:8501`. To rebuild the POS files after updating the raw exports in `data/raw/`, run `python3 data/build_data.py`.
 
-To refresh the POS-derived files after updating the raw exports in `data/raw/`:
+---
 
-```bash
-python3 data/build_data.py
-```
-
-## What's inside
-
-- `app.py` — the Streamlit dashboard, 6 tabs: The Full Picture, Where the Money Comes From,
-  Margin & Membership, Online Channel, Recommendation, Assumptions & Limitations
-- `data/raw/` — the original POS exports (product list, 2025 sales report, 2026 sales report) as downloaded
-- `data/build_data.py` — parses and combines both years' sales reports into the clean `pos_*` files below
-- `data/pos_summary.json` — combined top-line POS KPIs (gross/net/total sales, profit, transactions, etc.)
-- `data/pos_by_year.json` — the same KPIs broken out separately by year, for the year-over-year view
-- `data/pos_category_sales.csv`, `pos_top_products.csv`, `pos_discounts.csv`, `pos_payment_methods.csv`,
-  `pos_catalog_composition.csv` — derived POS breakdowns
-- `data/products.csv`, `orders.csv`, `monthly_sales.csv`, `customers_summary.csv` — the online
-  (Shopify) side, from the earlier analysis
-
-## The headline finding
-
-The physical wine bar is a real, healthy business — **SGD 293,467 in sales across 2,363 transactions**
-from January 2025 through August 2026 (about SGD 494/day), with a **65% gross margin** on net sales —
-while the online Shopify store's entire **3-year revenue history (SGD 176)** is less than half of one
-average day's in-person sales. The bigger levers are **in-person discount discipline** (SGD 66,613
-given away, 19.8% of gross sales — consistent in both 2025 and 2026 separately — concentrated in
-Liquor and Champagne/Sparkling) and **membership conversion** (members average 2.5× more per sale,
-but only 41 people signed up as members across the full period). Fixing the online store's stock-outs
-is still worth doing — just not first.
-
-A **reporting-period filter** at the top of the app re-cuts every in-person figure and chart between
-the combined period, 2025 alone, and 2026 to date — which is how the "this pattern holds in both
-years" claim can be checked live rather than taken on trust.
-
-Submission Process
-
-- Pushed this folder to a public GitHub repo.
-- Recorded the 5-10 min presentation walking through the dashboard and the recommendation.
-- Include a link to the deployed app (or repo) in the submitted PDF, per the assignment's Submission & Grading section.
+More projects: [github.com/andrizomai](https://github.com/andrizomai)
