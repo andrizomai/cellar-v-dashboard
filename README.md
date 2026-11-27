@@ -2,7 +2,7 @@
 
 An interactive Streamlit dashboard for Cellar V ([cellar-v.com.sg](https://cellar-v.com.sg)), a Singapore wine bar and retail shop, combining in-person POS sales with Shopify online store data.
 
-**▶ Live demo:** https://andre-teo-cellar-v.vercel.app
+**▶ Live demo:** https://cellar-v-dashboard.streamlit.app
 
 Built for the Quantic MSBA **Communicating with Data** project.
 
